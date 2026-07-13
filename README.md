@@ -39,6 +39,7 @@ catalog/
   checkout-groups/   # manufacturer cart/checkout capabilities
   policies/          # markdown warranty/support policies
   schema/            # JSON Schema documents
+contracts/           # AIP-009 on-chain settlement (Foundry) — see contracts/README.md
 scripts/
   validate-catalog.py
 ```
