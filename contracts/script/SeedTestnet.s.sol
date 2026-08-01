@@ -13,12 +13,14 @@ import {ArrowSettlement} from "../src/ArrowSettlement.sol";
 ///           THOMAS_TEXAS_PAYOUT    — payout wallet for catalog id "thomas-texas"
 ///           JULIUS_GERMANY_PAYOUT  — payout wallet for catalog id "julius-germany"
 ///
-///         Fee bounds are seeded wide-but-sane (0.5%–15%); the catalog's
-///         per-offer daoFeeBps must land inside them. Mainnet registration is a
+///         Fee bounds are seeded wide-but-sane (0.5%–25%): the catalog's
+///         quiver-devkit offer carries a 20% daoFee, which must land inside
+///         the bounds or settle() reverts FeeOutOfBounds. Production bounds
+///         are an Erick/multisig decision. Mainnet registration is a
 ///         DAO-multisig action, not a script.
 contract SeedTestnet is Script {
     uint16 internal constant MIN_FEE_BPS = 50;
-    uint16 internal constant MAX_FEE_BPS = 1_500;
+    uint16 internal constant MAX_FEE_BPS = 2_500;
 
     function run() external {
         ArrowSettlement settlement = ArrowSettlement(vm.envAddress("SETTLEMENT_ADDRESS"));

@@ -42,10 +42,10 @@ contract DevStack is Script {
             new ArrowSettlement(address(usdc), TREASURY, msg.sender);
 
         settlement.setManufacturer(
-            keccak256("thomas-texas"), THOMAS_PAYOUT, true, 50, 1_500
+            keccak256("thomas-texas"), THOMAS_PAYOUT, true, 50, 2_500
         );
         settlement.setManufacturer(
-            keccak256("julius-germany"), JULIUS_PAYOUT, true, 50, 1_500
+            keccak256("julius-germany"), JULIUS_PAYOUT, true, 50, 2_500
         );
 
         usdc.mint(msg.sender, 1_000_000e6);
