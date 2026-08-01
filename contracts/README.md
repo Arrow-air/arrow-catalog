@@ -40,6 +40,32 @@ v5.6.1) — clone with `--recurse-submodules` or run `git submodule update --ini
 Deploy target: Base (proposed; final call with Erick — contract is chain-agnostic).
 Testnet: Base Sepolia, paired with Crossmint staging.
 
+## Deploy
+
+Scripts read everything from the environment so one script serves every chain:
+
+```bash
+# Local dev stack for arrow-store (anvil + mock USDC + seeded registry + funded buyer)
+anvil
+forge script script/DevStack.s.sol --tc DevStack \
+  --rpc-url http://127.0.0.1:8545 --private-key <anvil key 0> --broadcast
+
+# Base Sepolia (chain id 84532; Circle USDC 0x036CbD53842c5426634e7929541eC2318f3dCF7e)
+USDC_ADDRESS=0x036CbD53842c5426634e7929541eC2318f3dCF7e \
+TREASURY_ADDRESS=<treasury> OWNER_ADDRESS=<owner> \
+forge script script/Deploy.s.sol --rpc-url https://sepolia.base.org \
+  --private-key <deployer> --broadcast
+
+# Register catalog manufacturers on testnet (ids = keccak256 of catalog id)
+SETTLEMENT_ADDRESS=<deployed> THOMAS_TEXAS_PAYOUT=<addr> JULIUS_GERMANY_PAYOUT=<addr> \
+forge script script/SeedTestnet.s.sol --rpc-url https://sepolia.base.org \
+  --private-key <owner> --broadcast
+```
+
+Mainnet is **not** a script run: owner must be the DAO multisig, registration and
+fee bounds are multisig actions, and deployment waits on independent review +
+Erick sign-off (see Status).
+
 ## Status
 
 - [x] Interface frozen (2026-07-12)
