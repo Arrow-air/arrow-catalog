@@ -70,6 +70,10 @@ Erick sign-off (see Status).
 
 - [x] Interface frozen (2026-07-12)
 - [x] Implementation + tests (20 passing, incl. conservation/fee-bound fuzz)
+- [x] Base Sepolia deployment + arrow-store watcher integration (2026-08-01):
+      `ArrowSettlement` at [`0xe4d1F633C3190FE217a32003f0cc3Aa92524572D`](https://sepolia.basescan.org/address/0xe4d1F633C3190FE217a32003f0cc3Aa92524572D)
+      — testnet burner owner/treasury, both catalog manufacturers registered
 - [ ] Independent review (bounty candidate) — required before mainnet
-- [ ] Base Sepolia deployment + arrow-store watcher integration
-- [ ] Erick sign-off: chain, treasury address, initial fee bounds
+- [ ] Erick sign-off: chain, treasury address, initial fee bounds. Bounds data
+      points so far: the devkit offer carries a 20% fee, and spare-propellers
+      has no fee at all — so thomas-texas needs [0, ≥2000] bps in practice
