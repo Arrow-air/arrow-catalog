@@ -72,9 +72,9 @@
       "shipsTo": [
         "US"
       ],
-      "priceDisplay": "$4,900 USD",
+      "priceDisplay": "$6,000 USD",
       "price": {
-        "amount": 490000,
+        "amount": 600000,
         "currency": "USD"
       },
       "leadTimeDisplay": "Ships in 3 business days while stock lasts; built to order after that",
